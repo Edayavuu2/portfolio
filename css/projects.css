@@ -1,0 +1,80 @@
+/* ==========================================================================
+   PROJECTS
+   ========================================================================== */
+
+#projects {
+  background: var(--color-bg);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.project-card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.project-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-block);
+  margin-bottom: var(--space-sm);
+}
+
+.project-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.project-card p {
+  margin-bottom: var(--space-md);
+  flex-grow: 1;
+}
+
+.project-badge {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--color-coral);
+  color: #fff;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-block);
+}
+
+.project-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-md);
+}
+
+.project-card .btn {
+  align-self: flex-start;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.85rem;
+}

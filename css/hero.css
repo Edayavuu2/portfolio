@@ -1,0 +1,60 @@
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+#hero {
+  padding-top: calc(var(--space-xl) + 3rem);
+  background: radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--color-sun) 18%, transparent), transparent 55%),
+              radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--color-sage) 16%, transparent), transparent 55%);
+}
+
+.hero-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.hello {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--color-sage-deep);
+  margin-bottom: var(--space-xs);
+}
+
+.hero-text h1 {
+  margin-bottom: var(--space-xs);
+}
+
+.hero-text h2 {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--color-sky-deep);
+  margin-bottom: var(--space-md);
+  min-height: 1.6em;
+}
+
+/* blinking cursor doubles as the "block" motif */
+.typed-cursor {
+  color: var(--color-coral);
+}
+
+.hero-description {
+  max-width: 520px;
+  margin-bottom: var(--space-lg);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.hero-image img {
+  max-width: 100%;
+  filter: drop-shadow(var(--shadow-soft));
+}

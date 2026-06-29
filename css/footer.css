@@ -1,0 +1,69 @@
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+#footer {
+  background: var(--color-ink);
+  color: var(--color-bg);
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+[data-theme="dark"] #footer {
+  background: #14131A;
+}
+
+.footer-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.footer-brand .logo {
+  margin-bottom: var(--space-sm);
+}
+
+.footer-brand p {
+  color: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  max-width: 320px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--color-bg) 60%, transparent);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-col a {
+  color: var(--color-bg);
+  opacity: 0.85;
+  transition: opacity var(--transition), color var(--transition);
+}
+
+.footer-col a:hover {
+  opacity: 1;
+  color: var(--color-sun);
+}
+
+
+
+.footer-bottom {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid color-mix(in srgb, var(--color-bg) 18%, transparent);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--color-bg) 60%, transparent);
+}

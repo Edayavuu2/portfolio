@@ -1,0 +1,26 @@
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero-image img {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.card, .awo-card, .project-card {
+  animation: popIn 500ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image img { animation: none; }
+  .card, .awo-card, .project-card { animation: none; }
+}

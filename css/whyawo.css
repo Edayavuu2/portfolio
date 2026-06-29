@@ -1,0 +1,50 @@
+/* ==========================================================================
+   WHY AWO
+   ========================================================================== */
+
+#why-awo {
+  background: var(--color-bg);
+}
+
+.awo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.awo-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.awo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.awo-card .icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-block);
+  margin-bottom: var(--space-sm);
+}
+
+.awo-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+/* alternate accent color per card for variety, in stable order */
+.awo-card:nth-child(1) .icon { background: color-mix(in srgb, var(--color-sun) 25%, var(--color-bg-alt)); }
+.awo-card:nth-child(2) .icon { background: color-mix(in srgb, var(--color-sage) 25%, var(--color-bg-alt)); }
+.awo-card:nth-child(3) .icon { background: color-mix(in srgb, var(--color-sky) 25%, var(--color-bg-alt)); }
+.awo-card:nth-child(4) .icon { background: color-mix(in srgb, var(--color-coral) 25%, var(--color-bg-alt)); }
+.awo-card:nth-child(5) .icon { background: color-mix(in srgb, var(--color-sun) 25%, var(--color-bg-alt)); }
+.awo-card:nth-child(6) .icon { background: color-mix(in srgb, var(--color-sage) 25%, var(--color-bg-alt)); }

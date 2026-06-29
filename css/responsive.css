@@ -1,0 +1,31 @@
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .about-container { grid-template-columns: 1fr; }
+  .about-image { max-width: 280px; margin: 0 auto var(--space-md); }
+  .skills-wrapper { grid-template-columns: 1fr; }
+  .awo-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-container { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+  .hero-container { grid-template-columns: 1fr; text-align: center; }
+  .hero-text { order: 2; }
+  .hero-image { order: 1; max-width: 280px; margin: 0 auto; }
+  .hero-description { margin-inline: auto; }
+  .hero-buttons { justify-content: center; }
+}
+
+@media (max-width: 640px) {
+  section { padding: var(--space-lg) 0; }
+  .about-cards { grid-template-columns: repeat(2, 1fr); }
+  .awo-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .stats { justify-content: center; flex-wrap: wrap; gap: var(--space-md); }
+  .footer-container { grid-template-columns: 1fr; text-align: center; }
+  .footer-brand p { margin-inline: auto; }
+  .footer-social { justify-content: center; }
+}

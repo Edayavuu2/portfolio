@@ -1,0 +1,88 @@
+/* ==========================================================================
+   ABOUT
+   ========================================================================== */
+
+#about {
+  background: var(--color-bg-alt);
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.about-image img {
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--color-ink);
+  box-shadow: var(--shadow-soft);
+}
+
+.about-content h2 {
+  font-size: var(--fs-h2);
+}
+
+.about-content h3 {
+  color: var(--color-sage-deep);
+  margin-bottom: var(--space-sm);
+}
+
+.about-text {
+  margin-bottom: var(--space-md);
+}
+
+.about-text + .about-cards {
+  margin-top: var(--space-md);
+}
+
+/* ---- trait cards ---------------------------------------------------------*/
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+  text-align: center;
+  font-size: 1.6rem;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.card h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+  color: var(--color-ink-soft);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-sun);
+}
+
+/* ---- stats ---------------------------------------------------------------*/
+
+.stats {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.stat h3 {
+  font-family: var(--font-mono);
+  color: var(--color-coral-deep);
+  font-size: 2rem;
+}
+
+.stat p {
+  font-size: var(--fs-small);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

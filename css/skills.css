@@ -1,0 +1,99 @@
+/* ==========================================================================
+   SKILLS & LANGUAGES
+   ========================================================================== */
+
+#skills {
+  background: var(--color-bg-alt);
+}
+
+.skills-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-lg);
+}
+
+.technical-skills,
+.languages {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.technical-skills h3,
+.languages h3 {
+  margin-bottom: var(--space-md);
+}
+
+.languages h3 + h3,
+.languages ul + h3 {
+  margin-top: var(--space-lg);
+}
+
+.skill {
+  margin-bottom: var(--space-md);
+}
+
+.skill:last-child { margin-bottom: 0; }
+
+.skill > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill > span::after {
+  content: attr(data-level);
+  color: var(--color-ink-soft);
+}
+
+/* building-block progress: chips filled left to right */
+.progress {
+  display: flex;
+  gap: 6px;
+}
+
+.progress-bar {
+  height: 16px;
+  flex: 1;
+  border-radius: var(--radius-block);
+  background: var(--color-line);
+  color: transparent;
+  font-size: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--fill, 0%);
+  border-radius: var(--radius-block);
+  transition: width 900ms ease;
+}
+
+.progress-bar.html::before { background: var(--color-coral); }
+.progress-bar.css::before  { background: var(--color-sun); }
+.progress-bar.js::before   { background: var(--color-sky); }
+.progress-bar.python::before { background: var(--color-sage); }
+.progress-bar.git::before  { background: var(--color-ink); }
+
+.languages ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.languages li {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--color-line);
+  font-size: 0.95rem;
+}
+
+.languages li:last-child { border-bottom: none; padding-bottom: 0; }

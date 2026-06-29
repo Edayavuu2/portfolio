@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kleine Weltendecker | Selen Eda Yavuz</title>
+<meta name="description" content="Kleine Weltendecker – Interkulturelles Entdeckungsprojekt für Kinder von 4 bis 6 Jahren.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root {
+    --sky:   #3A9BD5;
+    --sun:   #F9C64A;
+    --earth: #E8673A;
+    --leaf:  #4BAE8A;
+    --sand:  #FEF6E4;
+    --night: #1A2744;
+    --ink:   #2D3047;
+    --mist:  #F0F4F8;
+    --white: #FFFFFF;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Nunito', sans-serif;
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+    --shadow:    0 4px 24px rgba(26,39,68,0.10);
+    --shadow-lg: 0 8px 48px rgba(26,39,68,0.15);
+    --section-gap: 96px;
+    --container: 1100px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--sand); color: var(--ink); line-height: 1.7; overflow-x: hidden; }
+  img { max-width: 100%; border-radius: var(--radius-md); display: block; }
+  ul { list-style: none; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAVBAR */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 68px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(58,155,213,0.12);
+    box-shadow: 0 2px 16px rgba(26,39,68,0.06);
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: var(--night); letter-spacing: -1px; }
+  .nav-logo span { color: var(--sky); }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a { font-size: 0.9rem; font-weight: 700; color: var(--ink); opacity: 0.7; transition: opacity 0.2s, color 0.2s; letter-spacing: 0.02em; }
+  .nav-links a:hover { opacity: 1; color: var(--sky); }
+
+  /* CONTAINER */
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 32px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--night) 0%, #243B6E 55%, #1E5F8C 100%);
+    display: flex; align-items: center;
+    padding: 100px 0 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(249,198,74,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 15% 80%, rgba(58,155,213,0.20) 0%, transparent 45%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '🌍';
+    position: absolute; font-size: 320px;
+    right: -40px; top: 50%; transform: translateY(-50%);
+    opacity: 0.06; pointer-events: none;
+    animation: floatGlobe 8s ease-in-out infinite;
+  }
+  @keyframes floatGlobe {
+    0%, 100% { transform: translateY(-50%) rotate(0deg); }
+    50% { transform: translateY(-53%) rotate(5deg); }
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center; position: relative; z-index: 1;
+    max-width: var(--container); margin: 0 auto; padding: 0 32px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(249,198,74,0.18); border: 1px solid rgba(249,198,74,0.4);
+    color: var(--sun); font-size: 0.8rem; font-weight: 800;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 900;
+    color: var(--white); line-height: 1.1; margin-bottom: 16px; letter-spacing: -1.5px;
+  }
+  .hero-title em { font-style: normal; color: var(--sun); }
+  .hero-subtitle { font-size: 1.15rem; color: rgba(255,255,255,0.75); margin-bottom: 32px; font-weight: 600; }
+  .hero-desc { color: rgba(255,255,255,0.6); font-size: 1rem; margin-bottom: 40px; max-width: 480px; line-height: 1.8; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }
+  .badge {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-sm); padding: 14px 20px; text-align: center;
+    min-width: 110px; backdrop-filter: blur(8px);
+  }
+  .badge-icon { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+  .badge-label { color: rgba(255,255,255,0.45); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; display: block; }
+  .badge-value { color: var(--white); font-size: 0.95rem; font-weight: 800; display: block; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--sun); color: var(--night); font-weight: 800;
+    font-size: 0.95rem; padding: 14px 28px; border-radius: 999px;
+    border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(249,198,74,0.4); letter-spacing: 0.02em;
+    font-family: var(--font-body);
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(249,198,74,0.5); }
+  .hero-image-wrap { position: relative; }
+  .hero-image-wrap img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    border: 3px solid rgba(255,255,255,0.1);
+  }
+  .hero-image-badge {
+    position: absolute; bottom: -20px; left: -20px;
+    background: var(--earth); color: white;
+    border-radius: var(--radius-md); padding: 16px 20px;
+    font-weight: 800; font-size: 0.85rem;
+    box-shadow: var(--shadow-lg); line-height: 1.4;
+  }
+  .hero-image-badge strong { font-size: 1.4rem; display: block; }
+  .music-btn {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+    color: white; padding: 10px 20px; border-radius: 999px;
+    font-family: var(--font-body); font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; transition: background 0.2s; backdrop-filter: blur(8px);
+  }
+  .music-btn:hover { background: rgba(255,255,255,0.18); }
+
+  /* SECTION HEADER */
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-eyebrow { display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sky); margin-bottom: 12px; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 900; color: var(--night); line-height: 1.2; letter-spacing: -0.5px; }
+  .section-title span { color: var(--earth); }
+  .section-desc { margin-top: 14px; color: #6B7280; font-size: 1.05rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  section { padding: var(--section-gap) 0; }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(58,155,213,0.25), transparent); border: none; margin: 0; }
+
+  /* GOALS */
+  .goals { background: var(--white); }
+  .goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .goal-card {
+    background: var(--sand); border-radius: var(--radius-md); padding: 32px 28px;
+    border: 1.5px solid rgba(58,155,213,0.1);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .goal-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--sky), var(--leaf));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .goal-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(58,155,213,0.25); }
+  .goal-card:hover::before { transform: scaleX(1); }
+  .goal-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+  .goal-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--night); margin-bottom: 8px; }
+  .goal-card p { color: #6B7280; font-size: 0.92rem; line-height: 1.65; }
+
+  /* MATERIALS */
+  .materials { background: var(--mist); }
+  .materials-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .materials-list { display: flex; flex-direction: column; gap: 16px; }
+  .material-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--white); border-radius: var(--radius-sm);
+    padding: 18px 20px; border: 1.5px solid rgba(0,0,0,0.05);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .material-item:hover { border-color: var(--sky); transform: translateX(4px); }
+  .material-emoji { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
+  .material-text h4 { font-size: 0.95rem; font-weight: 800; color: var(--night); margin-bottom: 2px; }
+  .material-text p { font-size: 0.85rem; color: #6B7280; line-height: 1.5; }
+  .materials-visual {
+    background: linear-gradient(145deg, var(--night), #243B6E);
+    border-radius: var(--radius-lg); padding: 48px 40px;
+    text-align: center; color: white; position: relative; overflow: hidden;
+  }
+  .materials-visual::before { content: '🧳'; font-size: 180px; position: absolute; bottom: -20px; right: -20px; opacity: 0.1; }
+  .materials-visual h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; margin-bottom: 12px; }
+  .materials-visual p { opacity: 0.7; font-size: 0.95rem; line-height: 1.8; margin-bottom: 24px; }
+  .materials-stat { font-size: 3rem; font-weight: 900; color: var(--sun); display: block; }
+  .materials-stat-label { font-size: 0.8rem; opacity: 0.6; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* PREPARATION */
+  .preparation { background: var(--white); }
+  .prep-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .prep-image img { width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: var(--shadow-lg); }
+  .prep-checklist { display: flex; flex-direction: column; gap: 14px; }
+  .prep-checklist h3 { font-size: 1.2rem; font-weight: 800; color: var(--night); margin-bottom: 8px; }
+  .prep-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; background: var(--sand);
+    border-radius: var(--radius-sm); font-size: 0.92rem; font-weight: 600; color: var(--ink);
+    border: 1.5px solid transparent; transition: border-color 0.2s;
+  }
+  .prep-item:hover { border-color: var(--leaf); }
+  .prep-check { color: var(--leaf); font-size: 1rem; flex-shrink: 0; }
+
+  /* STEPS */
+  .steps { background: linear-gradient(135deg, var(--night) 0%, #243B6E 100%); }
+  .steps .section-title { color: var(--white); }
+  .steps .section-eyebrow { color: var(--sun); }
+  .steps .section-desc { color: rgba(255,255,255,0.6); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .step-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-md); padding: 28px 24px;
+    backdrop-filter: blur(8px); transition: background 0.25s, transform 0.25s;
+  }
+  .step-card:hover { background: rgba(255,255,255,0.11); transform: translateY(-3px); }
+  .step-number { font-size: 0.7rem; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sun); margin-bottom: 10px; display: block; }
+  .step-card h3 { font-size: 1rem; font-weight: 800; color: var(--white); margin-bottom: 10px; line-height: 1.3; }
+  .step-card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.7; }
+
+  /* OBSERVATION */
+  .observation { background: var(--mist); }
+  .observe-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .observe-card {
+    background: var(--white); border-radius: var(--radius-md); padding: 32px 24px;
+    text-align: center; border: 1.5px solid transparent;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .observe-card:hover { border-color: var(--sky); box-shadow: var(--shadow); }
+  .observe-icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+  .observe-card h3 { font-size: 1rem; font-weight: 800; color: var(--night); margin-bottom: 8px; }
+  .observe-card p { color: #6B7280; font-size: 0.88rem; line-height: 1.6; }
+
+  /* KOMPETENZEN */
+  .kompetenzen { background: var(--white); }
+  .kompetenzen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .kompetenz-card {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 28px 24px; border-radius: var(--radius-md);
+    border: 1.5px solid rgba(0,0,0,0.07); transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .kompetenz-card:hover { border-color: var(--earth); box-shadow: var(--shadow); }
+  .kompetenz-emoji {
+    font-size: 2rem; background: var(--sand); width: 52px; height: 52px;
+    border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .kompetenz-text h3 { font-size: 1rem; font-weight: 800; color: var(--night); margin-bottom: 6px; }
+  .kompetenz-text p { color: #6B7280; font-size: 0.88rem; line-height: 1.6; }
+
+  /* VARIATIONEN */
+  .variationen { background: var(--mist); }
+  .variation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .variation-card {
+    background: var(--white); border-radius: var(--radius-md); padding: 36px 32px;
+    border-top: 4px solid var(--sky); box-shadow: var(--shadow);
+  }
+  .variation-card:nth-child(2) { border-top-color: var(--earth); }
+  .variation-card h3 { font-size: 1.2rem; font-weight: 900; color: var(--night); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .variation-card li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.92rem; color: var(--ink); font-weight: 600;
+  }
+  .variation-card li:last-child { border-bottom: none; }
+  .variation-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sky); flex-shrink: 0; }
+  .variation-card:nth-child(2) .variation-dot { background: var(--earth); }
+
+  /* INKLUSION */
+  .inklusion { background: linear-gradient(135deg, var(--leaf) 0%, #38967A 100%); text-align: center; }
+  .inklusion .section-title { color: white; }
+  .inklusion .section-eyebrow { color: rgba(255,255,255,0.7); }
+  .inklusion-body { max-width: 700px; margin: 0 auto; font-size: 1.1rem; color: rgba(255,255,255,0.88); line-height: 1.9; }
+  .inklusion-icons { display: flex; justify-content: center; gap: 24px; margin-top: 36px; }
+  .inklusion-icon {
+    width: 64px; height: 64px; background: rgba(255,255,255,0.15);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; border: 2px solid rgba(255,255,255,0.25);
+  }
+
+  /* PASSPORT */
+  .passport { background: var(--sand); text-align: center; }
+  .passport-visual {
+    max-width: 480px; margin: 0 auto;
+    background: linear-gradient(145deg, #1A3A6E, #2A5298);
+    border-radius: var(--radius-lg); padding: 48px 40px;
+    color: white; position: relative; overflow: hidden; box-shadow: var(--shadow-lg);
+  }
+  .passport-visual::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+    background: linear-gradient(90deg, var(--sun), var(--earth), var(--sky));
+  }
+  .passport-stamp-row { display: flex; justify-content: center; gap: 12px; margin: 24px 0; flex-wrap: wrap; }
+  .stamp {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; background: rgba(255,255,255,0.08);
+  }
+  .passport-visual h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+  .passport-visual p { opacity: 0.7; font-size: 0.9rem; line-height: 1.7; }
+
+  /* ELTERN */
+  .eltern { background: var(--white); }
+  .eltern-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .eltern-content p { color: #6B7280; font-size: 1rem; line-height: 1.9; margin-bottom: 20px; }
+  .eltern-highlight {
+    background: linear-gradient(135deg, var(--sky) 0%, #2980B9 100%);
+    border-radius: var(--radius-md); padding: 28px 28px;
+    color: white; font-size: 1rem; font-weight: 700; line-height: 1.7;
+    position: relative; overflow: hidden;
+  }
+  .eltern-highlight::before {
+    content: '"'; position: absolute; top: -20px; left: 16px;
+    font-family: var(--font-display); font-size: 120px; opacity: 0.15; line-height: 1;
+  }
+  .eltern-visual { background: var(--mist); border-radius: var(--radius-lg); padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .eltern-item {
+    display: flex; align-items: center; gap: 16px;
+    background: white; border-radius: var(--radius-sm);
+    padding: 16px 20px; font-size: 0.9rem; font-weight: 700; color: var(--ink);
+  }
+  .eltern-item-icon { font-size: 1.4rem; }
+
+  /* LANGUAGES */
+  .languages { background: var(--night); text-align: center; padding: 48px 0; }
+  .languages p { color: rgba(255,255,255,0.5); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+  .lang-buttons { display: flex; justify-content: center; gap: 12px; }
+  .lang-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 24px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+    border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6);
+    transition: all 0.2s; cursor: pointer; background: transparent; font-family: var(--font-body);
+  }
+  .lang-btn.active, .lang-btn:hover { background: var(--sky); border-color: var(--sky); color: white; }
+
+  /* BACK HOME */
+  .back-home { background: var(--mist); padding: 40px 0; text-align: center; }
+  .btn-back {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px; border-radius: 999px; font-weight: 800; font-size: 0.92rem;
+    background: var(--night); color: white; transition: background 0.2s, transform 0.2s;
+    border: none; cursor: pointer; font-family: var(--font-body);
+  }
+  .btn-back:hover { background: var(--sky); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--night); border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 28px 32px; text-align: center;
+    color: rgba(255,255,255,0.4); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero::after { font-size: 180px; opacity: 0.04; }
+    .goals-grid { grid-template-columns: 1fr 1fr; }
+    .observe-grid { grid-template-columns: 1fr 1fr; }
+    .kompetenzen-grid { grid-template-columns: 1fr; }
+    .materials-layout, .prep-layout, .eltern-layout { grid-template-columns: 1fr; }
+    .materials-visual { display: none; }
+    .variation-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    :root { --section-gap: 64px; }
+    .goals-grid { grid-template-columns: 1fr; }
+    .observe-grid { grid-template-columns: 1fr 1fr; }
+    .hero-title { font-size: 2.2rem; }
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">SE<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Startseite</a></li>
+    <li><a href="../index.html#about">Über mich</a></li>
+    <li><a href="../index.html#projects">Projektideen</a></li>
+    <li><a href="../index.html#contact">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <span class="hero-eyebrow fade-up">✦ Interkulturelles Projekt</span>
+      <h1 class="hero-title fade-up delay-1">Kleine<br><em>Weltendecker</em></h1>
+      <p class="hero-subtitle fade-up delay-2">Die Welt gemeinsam entdecken</p>
+      <p class="hero-desc fade-up delay-3">
+        Kinder reisen jede Woche in ein neues Land. Sie lernen Begrüßungen, Musik, typische Tiere, Feste und kleine Traditionen kennen – durch Geschichten, Spiel und kreatives Gestalten wachsen Offenheit, Respekt und Neugier.
+      </p>
+      <div class="hero-badges fade-up delay-3">
+        <div class="badge">
+          <span class="badge-icon">🌍</span>
+          <span class="badge-label">Alter</span>
+          <span class="badge-value">4–6 Jahre</span>
+        </div>
+        <div class="badge">
+          <span class="badge-icon">⏱</span>
+          <span class="badge-label">Dauer</span>
+          <span class="badge-value">30–40 Min.</span>
+        </div>
+        <div class="badge">
+          <span class="badge-icon">👥</span>
+          <span class="badge-label">Gruppe</span>
+          <span class="badge-value">6–12 Kinder</span>
+        </div>
+      </div>
+      <a href="#durchfuehrung" class="hero-cta fade-up delay-3">
+        Projektablauf entdecken <i class="fa-solid fa-arrow-down"></i>
+      </a>
+    </div>
+    <div class="hero-image-wrap fade-up delay-2">
+      <img src="../images/weltendecker/cover.jpg" alt="Kleine Weltendecker – Kinder entdecken die Welt">
+      <div class="hero-image-badge">
+        <strong>7</strong>
+        Schritte zur Weltreise
+      </div>
+      <button id="musicBtn" class="music-btn">
+        <i class="fa-solid fa-music"></i> Weltreise-Musik starten
+      </button>
+      <audio id="bgMusic" loop>
+        <source src="../assets/audio/weltreise.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PÄDAGOGISCHE ZIELE -->
+<section class="goals">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Pädagogik</span>
+      <h2 class="section-title">Was Kinder <span>mitnehmen</span></h2>
+      <p class="section-desc">Jede Weltreise fördert mehrere Entwicklungsbereiche gleichzeitig – spielerisch und nachhaltig.</p>
+    </div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <span class="goal-icon">🗣</span>
+        <h3>Sprachentwicklung</h3>
+        <p>Kinder erweitern spielerisch ihren Wortschatz und lernen erste Begrüßungsworte in anderen Sprachen.</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">🎨</span>
+        <h3>Kreativität</h3>
+        <p>Eigene Ideen entfalten, Geschichten gestalten und Symbole fremder Kulturen künstlerisch verarbeiten.</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">🤝</span>
+        <h3>Teamarbeit</h3>
+        <p>Gemeinsam planen, erzählen und handeln – Zusammenhalt wächst durch geteilte Erlebnisse.</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">❤️</span>
+        <h3>Selbstvertrauen</h3>
+        <p>Kinder präsentieren ihre Ideen und erleben, dass ihre Stimme zählt und gehört wird.</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">💡</span>
+        <h3>Problemlösung</h3>
+        <p>Durch Geschichten und Spiele lernen Kinder, gemeinsam Lösungen zu finden und flexibel zu denken.</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-icon">🌍</span>
+        <h3>Interkulturelle Kompetenz</h3>
+        <p>Andere Kulturen kennenlernen, Respekt entwickeln und Freude am Entdecken des Unbekannten erleben.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALIEN / ENTDECKERKOFFER -->
+<section class="materials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Materialien</span>
+      <h2 class="section-title">Der <span>Entdeckerkoffer</span></h2>
+      <p class="section-desc">Alles, was für eine Weltreise im Kindergarten gebraucht wird.</p>
+    </div>
+    <div class="materials-layout">
+      <div class="materials-list">
+        <div class="material-item">
+          <span class="material-emoji">🗺</span>
+          <div class="material-text">
+            <h4>Weltkarte</h4>
+            <p>Zur gemeinsamen Orientierung und zum Zeigen verschiedener Länder.</p>
+          </div>
+        </div>
+        <div class="material-item">
+          <span class="material-emoji">🏳</span>
+          <div class="material-text">
+            <h4>Flaggenkarten</h4>
+            <p>Zum Erkennen und Zuordnen der besuchten Länder.</p>
+          </div>
+        </div>
+        <div class="material-item">
+          <span class="material-emoji">📚</span>
+          <div class="material-text">
+            <h4>Bilderbücher</h4>
+            <p>Illustrierte Geschichten aus verschiedenen Kulturen der Welt.</p>
+          </div>
+        </div>
+        <div class="material-item">
+          <span class="material-emoji">🎵</span>
+          <div class="material-text">
+            <h4>Internationale Kinderlieder</h4>
+            <p>Musik, die die Kinder in das jeweilige Land eintauchen lässt.</p>
+          </div>
+        </div>
+        <div class="material-item">
+          <span class="material-emoji">🎨</span>
+          <div class="material-text">
+            <h4>Bastelmaterial</h4>
+            <p>Papier, Farben, Schere, Kleber und Naturmaterialien für kreatives Gestalten.</p>
+          </div>
+        </div>
+        <div class="material-item">
+          <span class="material-emoji">🧳</span>
+          <div class="material-text">
+            <h4>Entdeckerpass</h4>
+            <p>Mit Stickern und Stempeln für jede erfolgreich abgeschlossene Länderreise.</p>
+          </div>
+        </div>
+        <div class="material-item">
+          <span class="material-emoji">📱</span>
+          <div class="material-text">
+            <h4>QR-Karten</h4>
+            <p>Zum Anhören von Begrüßungen, Musik oder typischen Tierstimmen des Landes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="materials-visual">
+        <h3>Bereit für die Weltreise?</h3>
+        <p>Alle Materialien werden vor jeder Einheit für das ausgewählte Land zusammengestellt. So entsteht jedes Mal ein echtes Abenteuer.</p>
+        <span class="materials-stat">7</span>
+        <span class="materials-stat-label">Materialien im Koffer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VORBEREITUNG -->
+<section class="preparation">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Vorbereitung</span>
+      <h2 class="section-title">Vor dem <span>Abenteuer</span></h2>
+      <p class="section-desc">Eine gute Vorbereitung sorgt für einen reibungslosen und magischen Ablauf.</p>
+    </div>
+    <div class="prep-layout">
+      <div class="prep-image">
+        <img src="../images/storybox/preparation1.jpg" alt="Vorbereitung der Materialien">
+      </div>
+      <div>
+        <div class="prep-checklist">
+          <h3>Checkliste für pädagogische Fachkräfte</h3>
+          <div class="prep-item"><span class="prep-check">✔</span> Weltkarte und Flaggen vorbereiten</div>
+          <div class="prep-item"><span class="prep-check">✔</span> Materialkoffer für das Zielland zusammenstellen</div>
+          <div class="prep-item"><span class="prep-check">✔</span> Passendes Bilderbuch auswählen</div>
+          <div class="prep-item"><span class="prep-check">✔</span> Musik und QR-Codes testen</div>
+          <div class="prep-item"><span class="prep-check">✔</span> Bastelmaterial bereitlegen</div>
+          <div class="prep-item"><span class="prep-check">✔</span> Sitzkreis vorbereiten</div>
+          <div class="prep-item"><span class="prep-check">✔</span> Entdeckerpässe und Stempel bereitlegen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJEKTABLAUF -->
+<section class="steps" id="durchfuehrung">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Schritt für Schritt</span>
+      <h2 class="section-title">Projektablauf</h2>
+      <p class="section-desc">Die Kinder erleben eine kleine Weltreise mit allen Sinnen – von der Kartensuche bis zum Stempel im Pass.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-number">Schritt 01</span>
+        <h3>🌍 Land auswählen</h3>
+        <p>Gemeinsam wird ein neues Land ausgewählt und auf der großen Weltkarte gefunden. Wohin geht die Reise heute?</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">Schritt 02</span>
+        <h3>👋 Begrüßung lernen</h3>
+        <p>Die Kinder lernen ein einfaches Begrüßungswort in der jeweiligen Sprache und üben es gemeinsam.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">Schritt 03</span>
+        <h3>📖 Geschichte entdecken</h3>
+        <p>Ein Bilderbuch oder eine kurze Erzählung führt die Kinder in das Leben und die Kultur des Landes ein.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">Schritt 04</span>
+        <h3>🎵 Musik erleben</h3>
+        <p>Ein traditionelles Kinderlied oder typische Klänge des Landes werden gemeinsam angehört und gespürt.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">Schritt 05</span>
+        <h3>🎨 Kreativ gestalten</h3>
+        <p>Jedes Kind bastelt eine Flagge, ein Tier oder ein typisches Symbol des Landes als Erinnerungsstück.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">Schritt 06</span>
+        <h3>🤸 Gemeinsam spielen</h3>
+        <p>Ein Bewegungsspiel oder ein einfaches Spiel aus dem ausgewählten Land bringt Freude in die Gruppe.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">Schritt 07</span>
+        <h3>🧳 Entdeckerpass stempeln</h3>
+        <p>Zum krönenden Abschluss erhält jedes Kind einen Sticker oder Stempel für seinen persönlichen Entdeckerpass.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEOBACHTUNG -->
+<section class="observation">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Dokumentation</span>
+      <h2 class="section-title">Was wir <span>beobachten</span></h2>
+      <p class="section-desc">Während der Aktivität beobachtet die pädagogische Fachkraft die individuelle Entwicklung jedes Kindes.</p>
+    </div>
+    <div class="observe-grid">
+      <div class="observe-card">
+        <span class="observe-icon">🗣</span>
+        <h3>Sprache</h3>
+        <p>Verwendet das Kind neue Wörter? Wagt es, Begriffe in anderen Sprachen auszuprobieren?</p>
+      </div>
+      <div class="observe-card">
+        <span class="observe-icon">👂</span>
+        <h3>Zuhören</h3>
+        <p>Hört das Kind anderen aufmerksam zu? Nimmt es Impulse der Gruppe auf?</p>
+      </div>
+      <div class="observe-card">
+        <span class="observe-icon">🤝</span>
+        <h3>Zusammenarbeit</h3>
+        <p>Bringt sich das Kind aktiv in die Gruppe ein? Teilt es Ideen und Materialien?</p>
+      </div>
+      <div class="observe-card">
+        <span class="observe-icon">💡</span>
+        <h3>Kreativität</h3>
+        <p>Entwickelt das Kind eigene Ideen? Findet es originelle Lösungen beim Gestalten?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KOMPETENZEN -->
+<section class="kompetenzen">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Entwicklung</span>
+      <h2 class="section-title">Geförderte <span>Kompetenzen</span></h2>
+      <p class="section-desc">Das Projekt unterstützt gleichzeitig vier zentrale Entwicklungsbereiche.</p>
+    </div>
+    <div class="kompetenzen-grid">
+      <div class="kompetenz-card">
+        <div class="kompetenz-emoji">🗣</div>
+        <div class="kompetenz-text">
+          <h3>Sprache &amp; Kommunikation</h3>
+          <p>Wortschatz erweitern, Geschichten erzählen und aktiv zuhören lernen.</p>
+        </div>
+      </div>
+      <div class="kompetenz-card">
+        <div class="kompetenz-emoji">🤝</div>
+        <div class="kompetenz-text">
+          <h3>Soziale Kompetenz</h3>
+          <p>Gemeinsam planen, Ideen austauschen und Verantwortung füreinander übernehmen.</p>
+        </div>
+      </div>
+      <div class="kompetenz-card">
+        <div class="kompetenz-emoji">🎨</div>
+        <div class="kompetenz-text">
+          <h3>Kreativität &amp; Fantasie</h3>
+          <p>Eigene Ideen entwickeln, künstlerisch ausdrücken und Neues wagen.</p>
+        </div>
+      </div>
+      <div class="kompetenz-card">
+        <div class="kompetenz-emoji">❤️</div>
+        <div class="kompetenz-text">
+          <h3>Emotionale Entwicklung</h3>
+          <p>Gefühle erkennen, benennen und im interkulturellen Kontext einordnen lernen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VARIATIONEN -->
+<section class="variationen">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Differenzierung</span>
+      <h2 class="section-title">Variationen nach <span>Alter</span></h2>
+      <p class="section-desc">Das Projekt passt sich flexibel an den Entwicklungsstand der Kinder an.</p>
+    </div>
+    <div class="variation-grid">
+      <div class="variation-card">
+        <h3>🌱 4–5 Jahre</h3>
+        <ul>
+          <li><span class="variation-dot"></span>Kurze, bildreiche Geschichten</li>
+          <li><span class="variation-dot"></span>2–3 einfache Karten oder Bilder</li>
+          <li><span class="variation-dot"></span>Gemeinsames Erzählen im Kreis</li>
+          <li><span class="variation-dot"></span>Einfache Bastelaufgaben</li>
+          <li><span class="variation-dot"></span>Viel Wiederholung und Rituale</li>
+        </ul>
+      </div>
+      <div class="variation-card">
+        <h3>🌳 5–6 Jahre</h3>
+        <ul>
+          <li><span class="variation-dot"></span>Längere, komplexere Geschichten</li>
+          <li><span class="variation-dot"></span>Mehr Figuren und Details</li>
+          <li><span class="variation-dot"></span>Eigenständige Präsentation</li>
+          <li><span class="variation-dot"></span>Kreative Eigengestaltung</li>
+          <li><span class="variation-dot"></span>Reflexion und Gesprächsrunden</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INKLUSION -->
+<section class="inklusion">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Für alle Kinder</span>
+      <h2 class="section-title">Inklusion</h2>
+    </div>
+    <p class="inklusion-body">
+      Alle Kinder können unabhängig von ihren sprachlichen oder kulturellen Voraussetzungen vollständig teilnehmen. Bilder, Musik, Symbole und gemeinsames Handeln schaffen einen niedrigschwelligen Zugang — Sprache ist dabei nur einer von vielen Wegen.
+    </p>
+    <div class="inklusion-icons">
+      <div class="inklusion-icon">🖼</div>
+      <div class="inklusion-icon">🎵</div>
+      <div class="inklusion-icon">🤲</div>
+      <div class="inklusion-icon">🌈</div>
+      <div class="inklusion-icon">👐</div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTDECKERPASS -->
+<section class="passport">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Abschluss</span>
+      <h2 class="section-title">Mein <span>Entdeckerpass</span></h2>
+      <p class="section-desc">Nach jeder Länderreise ein Sticker – am Ende des Projekts eine Urkunde für alle kleinen Weltentdecker.</p>
+    </div>
+    <div class="passport-visual">
+      <h3>✈️ Mein Entdeckerpass</h3>
+      <p>Gesammelte Stempel von unserer Weltreise</p>
+      <div class="passport-stamp-row">
+        <div class="stamp">🇯🇵</div>
+        <div class="stamp">🇧🇷</div>
+        <div class="stamp">🇳🇬</div>
+        <div class="stamp">🇮🇳</div>
+        <div class="stamp">🇲🇦</div>
+        <div class="stamp">🇩🇪</div>
+      </div>
+      <p style="margin-top:8px; font-size:0.8rem; opacity:0.5;">Jeder Stempel steht für eine gemeinsame Reise</p>
+    </div>
+  </div>
+</section>
+
+<!-- ELTERN -->
+<section class="eltern">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Gemeinschaft</span>
+      <h2 class="section-title">Zusammenarbeit mit <span>Familien</span></h2>
+    </div>
+    <div class="eltern-layout">
+      <div class="eltern-content">
+        <p>Die Familien sind eingeladen, aktiv am Projekt teilzunehmen. Fotos, Bücher, Rezepte oder kleine Gegenstände aus dem Heimatland bereichern jede Entdeckungsreise und machen sie besonders persönlich.</p>
+        <p>Gemeinsam entsteht im Kindergarten eine bunte internationale Entdeckerecke — ein Ort, an dem alle Kulturen sichtbar und wertgeschätzt werden.</p>
+        <div class="eltern-highlight">
+          Wenn Eltern ihr Wissen einbringen, lernen Kinder: Die Welt steckt nicht nur in Büchern — sie sitzt manchmal direkt neben uns.
+        </div>
+      </div>
+      <div class="eltern-visual">
+        <div class="eltern-item"><span class="eltern-item-icon">📸</span> Fotos aus dem Heimatland</div>
+        <div class="eltern-item"><span class="eltern-item-icon">📖</span> Bücher in anderen Sprachen</div>
+        <div class="eltern-item"><span class="eltern-item-icon">🪅</span> Typische Gegenstände &amp; Souvenirs</div>
+        <div class="eltern-item"><span class="eltern-item-icon">🎶</span> Lieder und Musik aus der Heimat</div>
+        <div class="eltern-item"><span class="eltern-item-icon">🌐</span> Gemeinsame Entdeckerecke im Kindergarten</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPRACHEN -->
+<section class="languages">
+  <div class="container">
+    <p>Diese Seite ist verfügbar in</p>
+    <div class="lang-buttons">
+      <button class="lang-btn active">🇩🇪 Deutsch</button>
+      <button class="lang-btn">🇬🇧 English</button>
+    </div>
+  </div>
+</section>
+
+<!-- BACK HOME -->
+<div class="back-home">
+  <a href="../index.html" class="btn-back">
+    <i class="fa-solid fa-arrow-left"></i> Zurück zur Startseite
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Selen Eda Yavuz · Creative Learning Portfolio</p>
+</footer>
+
+<script>
+  // Music toggle
+  const btn = document.getElementById('musicBtn');
+  const audio = document.getElementById('bgMusic');
+  let playing = false;
+  btn.addEventListener('click', () => {
+    playing ? audio.pause() : audio.play().catch(() => {});
+    playing = !playing;
+    btn.innerHTML = playing
+      ? '<i class="fa-solid fa-pause"></i> Musik pausieren'
+      : '<i class="fa-solid fa-music"></i> Weltreise-Musik starten';
+  });
+
+  // Scroll-triggered fade-in
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(
+    '.goal-card, .step-card, .observe-card, .kompetenz-card, .material-item, .variation-card, .eltern-item'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    io.observe(el);
+  });
+
+  // Language buttons
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.lang-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

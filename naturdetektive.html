@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naturdetektive | Selen Eda Yavuz</title>
+<meta name="description" content="Naturdetektive – Kreatives Naturprojekt für Kinder im Alter von 4 bis 6 Jahren.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+  /* ===================== RESET & BASE ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --moss:      #2D4A2D;
+    --moss-mid:  #3D6B3D;
+    --sage:      #7FB069;
+    --sage-light:#B8D9A4;
+    --linen:     #F7F4EE;
+    --bark:      #6B4226;
+    --bark-light:#C49A6C;
+    --pollen:    #F2C94C;
+    --sky:       #D6EAF8;
+    --sky-deep:  #2980B9;
+    --soil:      #8B6F47;
+    --cream:     #FDFAF4;
+    --text:      #1C2B1C;
+    --text-mid:  #3D5C3D;
+    --text-muted:#6B8F6B;
+    --white:     #FFFFFF;
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-card: 0 2px 16px rgba(45,74,45,0.08);
+    --shadow-hover: 0 8px 32px rgba(45,74,45,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ===================== TYPOGRAPHY ===================== */
+  h1, h2, h3 { font-family: 'Nunito', sans-serif; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 900; line-height: 1.1; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; }
+  h3 { font-size: 1.1rem; font-weight: 700; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--moss-mid);
+    background: rgba(127,176,105,0.15);
+    border: 1px solid rgba(127,176,105,0.3);
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    color: var(--text-mid);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0.75rem auto 0;
+  }
+
+  /* ===================== LAYOUT ===================== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 5vw, 3rem);
+  }
+
+  section { padding: clamp(3rem, 8vw, 6rem) 0; }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  /* ===================== NAVBAR ===================== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(253,250,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(127,176,105,0.18);
+  }
+
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 5vw, 3rem);
+    height: 64px;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--moss);
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--moss); }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding-top: 64px;
+    background: linear-gradient(135deg, var(--cream) 0%, #EFF7E8 60%, var(--sky) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(127,176,105,0.12) 0%, transparent 70%);
+    top: -100px; right: -150px;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,201,76,0.1) 0%, transparent 70%);
+    bottom: -80px; left: 10%;
+    pointer-events: none;
+  }
+
+  .hero-content { padding: clamp(2rem, 5vw, 5rem) 0 clamp(2rem, 5vw, 5rem) clamp(1rem, 5vw, 3rem); }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--moss);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 { color: var(--moss); margin-bottom: 0.5rem; }
+  .hero h1 em { color: var(--bark); font-style: normal; }
+
+  .hero-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: var(--text-mid);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-desc {
+    color: var(--text-mid);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    max-width: 520px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid rgba(127,176,105,0.25);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1.25rem;
+    box-shadow: var(--shadow-card);
+    min-width: 90px;
+    text-align: center;
+  }
+
+  .meta-icon { font-size: 1.4rem; margin-bottom: 2px; }
+  .meta-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .meta-value { font-size: 1rem; font-weight: 800; color: var(--moss); }
+
+  /* Hero illustration panel */
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 5vw, 3rem) clamp(2rem, 5vw, 5rem) 0;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 340px;
+    height: 380px;
+  }
+
+  .nature-card {
+    position: absolute;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+
+  .nc1 {
+    width: 200px; height: 200px;
+    background: linear-gradient(135deg, #2D4A2D, #3D6B3D);
+    top: 0; left: 0;
+    animation: float1 5s ease-in-out infinite;
+  }
+
+  .nc2 {
+    width: 160px; height: 160px;
+    background: linear-gradient(135deg, #F2C94C, #E8A800);
+    top: 30px; right: 0;
+    animation: float2 6s ease-in-out infinite;
+  }
+
+  .nc3 {
+    width: 180px; height: 180px;
+    background: linear-gradient(135deg, #B8D9A4, #7FB069);
+    bottom: 0; left: 50px;
+    animation: float3 4.5s ease-in-out infinite;
+  }
+
+  .nc4 {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, #C49A6C, #8B6F47);
+    bottom: 20px; right: 10px;
+    animation: float1 7s ease-in-out infinite reverse;
+  }
+
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px) rotate(2deg); }
+    50% { transform: translateY(-8px) rotate(-2deg); }
+  }
+  @keyframes float3 {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+
+  /* ===================== DIVIDER ===================== */
+  .nature-divider {
+    text-align: center;
+    padding: 1rem 0;
+    color: var(--sage);
+    font-size: 1.4rem;
+    letter-spacing: 1.2rem;
+    opacity: 0.5;
+  }
+
+  /* ===================== GOALS ===================== */
+  #ziele { background: var(--white); }
+
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .goal-card {
+    background: var(--linen);
+    border-radius: var(--radius-md);
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    border: 1px solid rgba(127,176,105,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .goal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .goal-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .goal-card h3 {
+    color: var(--moss);
+    margin-bottom: 0.4rem;
+  }
+
+  .goal-card p {
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  /* ===================== MATERIALS ===================== */
+  #materialien { background: var(--linen); }
+
+  .materials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .material-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border: 1px solid rgba(127,176,105,0.12);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .material-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .material-card i {
+    font-size: 1.8rem;
+    color: var(--moss-mid);
+    margin-bottom: 0.75rem;
+  }
+
+  .material-card h3 {
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .material-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ===================== PROCESS / TRAIL ===================== */
+  #ablauf { background: var(--moss); position: relative; overflow: hidden; }
+
+  #ablauf::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(127,176,105,0.15) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 30%, rgba(242,201,76,0.08) 0%, transparent 50%);
+  }
+
+  #ablauf .section-head h2,
+  #ablauf .section-head .section-label { color: var(--sage-light); }
+  #ablauf .section-head .section-intro { color: rgba(255,255,255,0.65); }
+  #ablauf .section-label { background: rgba(127,176,105,0.2); border-color: rgba(127,176,105,0.3); color: var(--sage-light); }
+
+  .trail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .trail-step {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .trail-step:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.22);
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--pollen);
+    color: var(--bark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 900;
+  }
+
+  .step-body h3 {
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .step-body p {
+    color: rgba(255,255,255,0.68);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* ===================== EDUCATION AREAS ===================== */
+  #bildungsbereiche { background: var(--white); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    border-radius: var(--radius-md);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .edu-card:hover { transform: translateY(-4px); }
+
+  .edu-card.moss-bg   { background: #EAF3E0; border: 1px solid #C5E0A8; }
+  .edu-card.bark-bg   { background: #F5EDE5; border: 1px solid #DBBFA3; }
+  .edu-card.sky-bg    { background: #E6F3FB; border: 1px solid #A4CCE8; }
+  .edu-card.pollen-bg { background: #FEF6DF; border: 1px solid #F2D87A; }
+
+  .edu-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .edu-card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--text); }
+  .edu-card p  { font-size: 0.875rem; color: var(--text-mid); line-height: 1.55; }
+
+  /* ===================== LEARNING GOALS ===================== */
+  #lernziele { background: var(--linen); }
+
+  .learning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .learning-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 0.875rem 1.25rem;
+    border: 1px solid rgba(127,176,105,0.18);
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .learning-item:hover {
+    border-color: var(--sage);
+    box-shadow: var(--shadow-card);
+    color: var(--text);
+  }
+
+  .learning-item::before {
+    content: '';
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-size: 12px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* ===================== SCHEDULE ===================== */
+  #zeitplan { background: var(--white); }
+
+  .schedule-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .schedule-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--linen);
+    gap: 1rem;
+    transition: background 0.15s;
+  }
+
+  .schedule-row:first-child {
+    background: var(--moss);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: none;
+  }
+
+  .schedule-row:last-child {
+    border-bottom: none;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+  }
+
+  .schedule-table-wrap {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(127,176,105,0.18);
+    box-shadow: var(--shadow-card);
+  }
+
+  .schedule-row:not(:first-child):hover { background: var(--linen); }
+
+  .phase-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .phase-dur {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .dur-pill {
+    background: rgba(127,176,105,0.12);
+    color: var(--moss-mid);
+    border-radius: 100px;
+    padding: 3px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* ===================== DIFFERENTIATION ===================== */
+  #differenzierung { background: var(--linen); }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .diff-card {
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .diff-card:hover { transform: translateY(-4px); }
+
+  .diff-card.young {
+    background: linear-gradient(135deg, #FEF9EE 0%, #FFF3C8 100%);
+    border-color: #F2D87A;
+  }
+
+  .diff-card.older {
+    background: linear-gradient(135deg, #EAF3E0 0%, #D4ECBF 100%);
+    border-color: #A8D98A;
+  }
+
+  .diff-age {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .diff-card.young .diff-age { color: #8B6F00; }
+  .diff-card.older .diff-age { color: var(--moss); }
+
+  .diff-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .diff-card.young h3 { color: #8B6F00; }
+  .diff-card.older h3 { color: var(--moss); }
+
+  .diff-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0;
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .diff-list li:last-child { border-bottom: none; }
+  .diff-list li::before { content: '→'; font-weight: 700; opacity: 0.5; }
+
+  /* ===================== SKILLS ===================== */
+  #kompetenzen { background: var(--white); }
+
+  .kompetenz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .kompetenz-card {
+    text-align: center;
+    padding: 2rem 1.25rem;
+    border-radius: var(--radius-md);
+    background: var(--linen);
+    border: 1px solid rgba(127,176,105,0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .kompetenz-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .kompetenz-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 1rem;
+  }
+
+  .ki-lang    { background: rgba(45,74,45,0.1); }
+  .ki-social  { background: rgba(40,140,80,0.1); }
+  .ki-create  { background: rgba(196,154,108,0.15); }
+  .ki-emotion { background: rgba(214,234,248,0.6); }
+
+  .kompetenz-card h3 { color: var(--moss); margin-bottom: 0.4rem; font-size: 0.95rem; }
+  .kompetenz-card p  { font-size: 0.85rem; color: var(--text-mid); line-height: 1.5; }
+
+  /* ===================== PASSPORT / FORSCHERPASS ===================== */
+  #forscherpass { background: var(--linen); }
+
+  .passport-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-hover);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid rgba(127,176,105,0.2);
+  }
+
+  .passport-left {
+    background: var(--moss);
+    padding: 2.5rem;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .passport-left h3 {
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .passport-left p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .stickers-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .sticker {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    background: rgba(255,255,255,0.08);
+    transition: background 0.2s;
+  }
+
+  .sticker.filled { border-style: solid; background: rgba(255,255,255,0.18); }
+
+  .passport-right {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .award-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #F2C94C, #E8A800);
+    color: #5C3D00;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 8px 16px;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .passport-right p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* ===================== INCLUSION ===================== */
+  #inklusion { background: var(--white); }
+
+  .inclusion-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .inclusion-inner p {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .inclusion-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .itag {
+    background: var(--linen);
+    border: 1px solid rgba(127,176,105,0.25);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===================== PARENTS ===================== */
+  #eltern {
+    background: linear-gradient(135deg, #EFF7E8, #E8F4FB);
+    border-top: 1px solid rgba(127,176,105,0.15);
+    border-bottom: 1px solid rgba(127,176,105,0.15);
+  }
+
+  .eltern-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .eltern-text p {
+    color: var(--text-mid);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .eltern-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .eltern-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(127,176,105,0.15);
+    box-shadow: var(--shadow-card);
+  }
+
+  .ei-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(45,74,45,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .eltern-icon-row p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ===================== BACK BUTTON ===================== */
+  .back-section {
+    padding: 3rem 0;
+    text-align: center;
+    background: var(--moss);
+  }
+
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 2rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-back:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(-4px);
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: #1C2B1C;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding-bottom: 3rem;
+    }
+
+    .hero-visual { display: none; }
+
+    .diff-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .passport-card {
+      grid-template-columns: 1fr;
+    }
+
+    .eltern-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .nav-links { display: none; }
+  }
+
+  /* ===================== SCROLL ANIMATIONS ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===================== PREPARATION ===================== */
+  #vorbereitung { background: var(--linen); }
+
+  .prep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .prep-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .prep-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(127,176,105,0.15);
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    transition: border-color 0.2s;
+  }
+
+  .prep-item:hover { border-color: var(--sage); }
+  .prep-item .pi-emoji { font-size: 1.3rem; }
+
+  .prep-image-box {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #2D4A2D, #3D6B3D);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    box-shadow: var(--shadow-hover);
+  }
+
+  @media (max-width: 640px) {
+    .prep-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ===========================  NAVBAR  =========================== -->
+<header>
+  <nav class="navbar">
+    <div class="logo">SE</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Startseite</a></li>
+      <li><a href="../index.html#about">Über mich</a></li>
+      <li><a href="../index.html#projects">Projektideen</a></li>
+      <li><a href="../index.html#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===========================  HERO  =========================== -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🔬 Kreatives Naturprojekt</span>
+    <h1>Natur&shy;<em>detektive</em></h1>
+    <p class="hero-subtitle">Die Natur mit allen Sinnen entdecken</p>
+    <p class="hero-desc">
+      Kinder werden zu kleinen Naturforscherinnen und Naturforschern. 
+      Durch Beobachten, Sammeln und Forschen entdecken sie Pflanzen, 
+      Tiere und ihre Umwelt – mit Neugier, Freude und allen Sinnen.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-icon">👧</span>
+        <span class="meta-label">Alter</span>
+        <span class="meta-value">4–6 J.</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-icon">🕒</span>
+        <span class="meta-label">Dauer</span>
+        <span class="meta-value">30–40 Min</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-icon">👥</span>
+        <span class="meta-label">Gruppe</span>
+        <span class="meta-value">6–10 Kinder</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="nature-card nc1">🌿</div>
+      <div class="nature-card nc2">🔍</div>
+      <div class="nature-card nc3">🍃</div>
+      <div class="nature-card nc4">🪨</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  GOALS  =========================== -->
+<section id="ziele">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Pädagogik</span>
+      <h2>Pädagogische Ziele</h2>
+      <p class="section-intro">Das Projekt fördert Kinder ganzheitlich – von Sprache und Kreativität bis zu sozialem Miteinander.</p>
+    </div>
+    <div class="goal-grid">
+      <div class="goal-card reveal">
+        <span class="goal-icon">🗣️</span>
+        <h3>Sprachentwicklung</h3>
+        <p>Kinder erweitern spielerisch ihren Wortschatz rund um Natur und Umwelt.</p>
+      </div>
+      <div class="goal-card reveal">
+        <span class="goal-icon">🎨</span>
+        <h3>Kreativität</h3>
+        <p>Eigene Ideen entwickeln und Entdeckungen künstlerisch gestalten.</p>
+      </div>
+      <div class="goal-card reveal">
+        <span class="goal-icon">🤝</span>
+        <h3>Teamarbeit</h3>
+        <p>Gemeinsam forschen, entdecken und Verantwortung übernehmen.</p>
+      </div>
+      <div class="goal-card reveal">
+        <span class="goal-icon">❤️</span>
+        <h3>Selbstvertrauen</h3>
+        <p>Kinder präsentieren ihre Entdeckungen vor der Gruppe.</p>
+      </div>
+      <div class="goal-card reveal">
+        <span class="goal-icon">💡</span>
+        <h3>Problemlösung</h3>
+        <p>Beobachten, vergleichen und eigene Fragen entwickeln.</p>
+      </div>
+      <div class="goal-card reveal">
+        <span class="goal-icon">🌍</span>
+        <h3>Umweltbewusstsein</h3>
+        <p>Verantwortungsvoller Umgang mit der Natur als Wert erleben.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  MATERIALS  =========================== -->
+<section id="materialien">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Ausstattung</span>
+      <h2>Materialien</h2>
+      <p class="section-intro">Ausschließlich einfache, leicht verfügbare Materialien – nichts Besonderes nötig.</p>
+    </div>
+    <div class="materials-grid">
+      <div class="material-card reveal">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h3>Lupen</h3>
+        <p>Für das genaue Beobachten kleiner Naturdetails.</p>
+      </div>
+      <div class="material-card reveal">
+        <i class="fa-solid fa-images"></i>
+        <h3>Naturkarten</h3>
+        <p>Bildkarten zu Pflanzen, Tieren, Lebensräumen und Jahreszeiten.</p>
+      </div>
+      <div class="material-card reveal">
+        <i class="fa-solid fa-volume-high"></i>
+        <h3>QR-Audiokarten</h3>
+        <p>Naturgeräusche, Tierstimmen und Klangwelten.</p>
+      </div>
+      <div class="material-card reveal">
+        <i class="fa-solid fa-tablet-screen-button"></i>
+        <h3>Tablet</h3>
+        <p>Zum Scannen der QR-Codes und Dokumentieren.</p>
+      </div>
+      <div class="material-card reveal">
+        <i class="fa-solid fa-palette"></i>
+        <h3>Bastelmaterial</h3>
+        <p>Papier, Farbstifte, Schere und Kleber.</p>
+      </div>
+      <div class="material-card reveal">
+        <i class="fa-solid fa-book-open"></i>
+        <h3>Forscherpass</h3>
+        <p>Persönliches Forscherheft für Zeichnungen und Entdeckungen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  PREPARATION  =========================== -->
+<section id="vorbereitung">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Vorbereitung</span>
+      <h2>Was wird vorbereitet?</h2>
+    </div>
+    <div class="prep-grid">
+      <div class="prep-list">
+        <div class="prep-item reveal"><span class="pi-emoji">🔍</span> Lupen für alle Kinder bereitstellen</div>
+        <div class="prep-item reveal"><span class="pi-emoji">🍃</span> Blätter und Pflanzenproben sammeln</div>
+        <div class="prep-item reveal"><span class="pi-emoji">🌼</span> Blumen und Blüten zum Betrachten</div>
+        <div class="prep-item reveal"><span class="pi-emoji">🪨</span> Steine in verschiedenen Formen und Größen</div>
+        <div class="prep-item reveal"><span class="pi-emoji">🐞</span> Naturkarten ausdrucken und laminieren</div>
+        <div class="prep-item reveal"><span class="pi-emoji">📖</span> Forscherpässe für jedes Kind vorbereiten</div>
+        <div class="prep-item reveal"><span class="pi-emoji">🎨</span> Bastelmaterial an Tischen bereitstellen</div>
+      </div>
+      <div class="prep-image-box reveal">🌿</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  PROCESS  =========================== -->
+<section id="ablauf">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Projektablauf</span>
+      <h2>Schritt für Schritt</h2>
+      <p class="section-intro" style="color:rgba(255,255,255,0.6)">So läuft eine Naturdetektive-Einheit ab – von der Einführung bis zur Präsentation.</p>
+    </div>
+    <div class="trail">
+      <div class="trail-step reveal">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Einführung</h3>
+          <p>Die Kinder erhalten ihren Forscherauftrag und werden in die Rolle der Naturdetektive eingeführt.</p>
+        </div>
+      </div>
+      <div class="trail-step reveal">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Natur entdecken</h3>
+          <p>Gemeinsam werden Pflanzen, Tiere und Naturmaterialien aufmerksam beobachtet.</p>
+        </div>
+      </div>
+      <div class="trail-step reveal">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Sammeln</h3>
+          <p>Blätter, Steine oder kleine Naturmaterialien werden sorgsam gesammelt und geordnet.</p>
+        </div>
+      </div>
+      <div class="trail-step reveal">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Forschen</h3>
+          <p>Mit Lupen werden Details untersucht, verglichen und im Forscherpass festgehalten.</p>
+        </div>
+      </div>
+      <div class="trail-step reveal">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Kreativ gestalten</h3>
+          <p>Die Kinder basteln, malen oder zeichnen ihre Entdeckungen im eigenen Stil.</p>
+        </div>
+      </div>
+      <div class="trail-step reveal">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>Präsentation</h3>
+          <p>Jedes Kind erzählt der Gruppe stolz von seiner wichtigsten Entdeckung.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  EDUCATION AREAS  =========================== -->
+<section id="bildungsbereiche">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Bildung</span>
+      <h2>Bildungsbereiche</h2>
+      <p class="section-intro">Das Projekt verbindet Naturerfahrung mit Sprache, Bewegung und kreativem Lernen.</p>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card moss-bg reveal">
+        <div class="edu-icon">🌿</div>
+        <h3>Natur & Umwelt</h3>
+        <p>Pflanzen, Tiere und natürliche Lebensräume kennenlernen und verstehen.</p>
+      </div>
+      <div class="edu-card bark-bg reveal">
+        <div class="edu-icon">🔬</div>
+        <h3>Forschen & Denken</h3>
+        <p>Beobachten, vergleichen und eigene Fragen zur Natur entwickeln.</p>
+      </div>
+      <div class="edu-card sky-bg reveal">
+        <div class="edu-icon">🗣️</div>
+        <h3>Sprache & Ausdruck</h3>
+        <p>Naturphänomene beschreiben, Erlebnisse erzählen und Wortschatz erweitern.</p>
+      </div>
+      <div class="edu-card pollen-bg reveal">
+        <div class="edu-icon">🤝</div>
+        <h3>Soziales Lernen</h3>
+        <p>Gemeinsam entdecken, Ideen austauschen und Verantwortung übernehmen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  LEARNING GOALS  =========================== -->
+<section id="lernziele">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Lernziele</span>
+      <h2>Was Kinder mitnehmen</h2>
+    </div>
+    <div class="learning-grid">
+      <div class="learning-item reveal">Interesse und Neugier an der Natur entwickeln</div>
+      <div class="learning-item reveal">Die Umwelt aufmerksam und genau beobachten</div>
+      <div class="learning-item reveal">Pflanzen und Tiere benennen und unterscheiden</div>
+      <div class="learning-item reveal">Naturwortschatz aktiv erweitern und anwenden</div>
+      <div class="learning-item reveal">In kleinen Gruppen gemeinsam arbeiten</div>
+      <div class="learning-item reveal">Verantwortung für die Natur übernehmen</div>
+      <div class="learning-item reveal">Beobachtungs- und Problemlösefähigkeit stärken</div>
+      <div class="learning-item reveal">Die Natur mit allen fünf Sinnen erleben</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  SCHEDULE  =========================== -->
+<section id="zeitplan">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Zeitplan</span>
+      <h2>30–40 Minuten im Überblick</h2>
+    </div>
+    <div class="schedule-wrapper reveal">
+      <div class="schedule-table-wrap">
+        <div class="schedule-row">
+          <span>Phase</span>
+          <span>Dauer</span>
+        </div>
+        <div class="schedule-row">
+          <span class="phase-name">🧭 Einführung & Forscherauftrag</span>
+          <span class="dur-pill">5 Min</span>
+        </div>
+        <div class="schedule-row">
+          <span class="phase-name">🔍 Natur beobachten & Karten auswählen</span>
+          <span class="dur-pill">5 Min</span>
+        </div>
+        <div class="schedule-row">
+          <span class="phase-name">🍃 Sammeln & Forschen mit der Lupe</span>
+          <span class="dur-pill">10 Min</span>
+        </div>
+        <div class="schedule-row">
+          <span class="phase-name">🎨 Kreativ gestalten & Malen</span>
+          <span class="dur-pill">10 Min</span>
+        </div>
+        <div class="schedule-row">
+          <span class="phase-name">🌟 Präsentation & Urkunde</span>
+          <span class="dur-pill">10 Min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  DIFFERENTIATION  =========================== -->
+<section id="differenzierung">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Differenzierung</span>
+      <h2>Individuell angepasst</h2>
+      <p class="section-intro">Das Projekt wird altersgerecht gestaltet – für jüngere und ältere Kinder gleichermaßen.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card young reveal">
+        <div class="diff-age">4–5 Jahre</div>
+        <h3>Erste Schritte 🌱</h3>
+        <ul class="diff-list">
+          <li>2 Naturkarten zur Auswahl</li>
+          <li>Gemeinsames Entdecken in der Gruppe</li>
+          <li>Kürzere, einfachere Aufgaben</li>
+          <li>Viel Unterstützung durch die Erzieherin</li>
+        </ul>
+      </div>
+      <div class="diff-card older reveal">
+        <div class="diff-age">5–6 Jahre</div>
+        <h3>Echte Detektive 🔍</h3>
+        <ul class="diff-list">
+          <li>5 Naturkarten frei kombinieren</li>
+          <li>Eigenständige Erkundung</li>
+          <li>Eigenen Forscherpass gestalten</li>
+          <li>Ergebnisse vor der Gruppe präsentieren</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  SKILLS  =========================== -->
+<section id="kompetenzen">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Kompetenzen</span>
+      <h2>Geförderte Entwicklungsbereiche</h2>
+      <p class="section-intro">Während des Projekts werden mehrere Entwicklungsbereiche gleichzeitig und spielerisch unterstützt.</p>
+    </div>
+    <div class="kompetenz-grid">
+      <div class="kompetenz-card reveal">
+        <div class="kompetenz-icon ki-lang">🗣️</div>
+        <h3>Sprache</h3>
+        <p>Naturwortschatz erweitern, Erlebnisse erzählen und beschreiben.</p>
+      </div>
+      <div class="kompetenz-card reveal">
+        <div class="kompetenz-icon ki-social">🤝</div>
+        <h3>Soziale Kompetenz</h3>
+        <p>Gemeinsam planen, zuhören und Ideen respektvoll austauschen.</p>
+      </div>
+      <div class="kompetenz-card reveal">
+        <div class="kompetenz-icon ki-create">🎨</div>
+        <h3>Kreativität</h3>
+        <p>Eigene Ideen entwickeln und künstlerisch ausdrücken.</p>
+      </div>
+      <div class="kompetenz-card reveal">
+        <div class="kompetenz-icon ki-emotion">❤️</div>
+        <h3>Emotionale Entwicklung</h3>
+        <p>Begeisterung, Staunen und Stolz über eigene Entdeckungen erleben.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  FORSCHERPASS  =========================== -->
+<section id="forscherpass">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Anerkennung</span>
+      <h2>Der Forscherpass</h2>
+    </div>
+    <div class="passport-card reveal">
+      <div class="passport-left">
+        <h3>🔬 Mein Forscherpass</h3>
+        <p>Nach jeder abgeschlossenen Forschungsaufgabe erhalten die Kinder einen Natur-Sticker für ihren persönlichen Pass.</p>
+        <div class="stickers-row">
+          <div class="sticker filled">🌿</div>
+          <div class="sticker filled">🍃</div>
+          <div class="sticker filled">🌼</div>
+          <div class="sticker filled">🪨</div>
+          <div class="sticker">🐛</div>
+          <div class="sticker">🦋</div>
+        </div>
+      </div>
+      <div class="passport-right">
+        <div class="award-badge">🏅 Naturdetektiv-Urkunde</div>
+        <p>Am Ende des Projekts erhalten alle Kinder eine persönliche <strong>Naturdetektiv-Urkunde</strong> als bleibende Erinnerung an ihre Entdeckungen. Eine kleine Feier macht den Abschluss zu einem unvergesslichen Moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  INCLUSION  =========================== -->
+<section id="inklusion">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Inklusion</span>
+      <h2>Für jedes Kind</h2>
+    </div>
+    <div class="inclusion-inner">
+      <p>Alle Kinder können unabhängig von ihren sprachlichen, motorischen oder individuellen Voraussetzungen aktiv teilnehmen. Praktische Naturerfahrungen, Bildkarten und gemeinsames Forschen ermöglichen jedem Kind einen erfolgreichen Zugang zum Projekt.</p>
+      <div class="inclusion-tags reveal">
+        <span class="itag">🖼️ Bildkarten</span>
+        <span class="itag">🔣 Piktogramme</span>
+        <span class="itag">🔊 Naturgeräusche</span>
+        <span class="itag">🤲 Haptische Materialien</span>
+        <span class="itag">🗣️ Gemeinsame Gespräche</span>
+        <span class="itag">⏱️ Individuelle Zeit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  PARENTS  =========================== -->
+<section id="eltern">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Familieneinbindung</span>
+      <h2>Zusammenarbeit mit Eltern</h2>
+    </div>
+    <div class="eltern-grid">
+      <div class="eltern-text">
+        <p>Das Projekt endet nicht am Kindergartentor. Familien werden eingeladen, gemeinsam mit ihren Kindern Naturmaterialien zu sammeln, Spaziergänge zu unternehmen und über die Entdeckungen zu sprechen.</p>
+        <p>Kinder nehmen ihren Forscherpass und ihre Werke mit nach Hause – als Gesprächsanlass und Erinnerung an eine besondere Erfahrung.</p>
+      </div>
+      <div class="eltern-icons">
+        <div class="eltern-icon-row reveal">
+          <div class="ei-icon">🌳</div>
+          <p>Gemeinsame Spaziergänge in der Natur unternehmen und Entdeckungen teilen.</p>
+        </div>
+        <div class="eltern-icon-row reveal">
+          <div class="ei-icon">📸</div>
+          <p>Kinder fotografieren ihre Lieblingsentdeckungen für den Forscherpass.</p>
+        </div>
+        <div class="eltern-icon-row reveal">
+          <div class="ei-icon">📚</div>
+          <p>Forscherpass zu Hause weiterführen und neue Seiten gestalten.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================  BACK  =========================== -->
+<div class="back-section">
+  <a href="../index.html" class="btn-back">← Zurück zur Startseite</a>
+</div>
+
+<!-- ===========================  FOOTER  =========================== -->
+<footer>
+  <p>© 2026 <strong>Selen Eda Yavuz</strong> | Creative Learning Portfolio</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

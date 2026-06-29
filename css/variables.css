@@ -1,0 +1,73 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Palette, type and spacing system for Selen Eda Yavuz — Portfolio
+   ========================================================================== */
+
+:root {
+  /* ---- Color: warm paper + crayon-box accents ------------------------- */
+  --color-bg: #FBF7EF;          /* warm paper background */
+  --color-bg-alt: #F2ECDD;      /* slightly deeper section background */
+  --color-surface: #FFFFFF;     /* cards */
+  --color-ink: #2C2A33;         /* primary text */
+  --color-ink-soft: #6A6775;    /* secondary text */
+  --color-line: #E4DCC8;        /* hairlines / borders */
+
+  --color-sun: #F2A93B;         /* marigold — primary accent (warmth) */
+  --color-sun-deep: #D88C1D;
+  --color-sage: #76916B;        /* sage green — growth / discovery */
+  --color-sage-deep: #5C7553;
+  --color-coral: #E2674A;       /* coral — energy / call-to-action */
+  --color-coral-deep: #C24F35;
+  --color-sky: #5E84A3;         /* dusty blue — technology / engineering */
+  --color-sky-deep: #436282;
+
+  --color-on-accent: #2C2A33;
+
+  /* ---- Type ------------------------------------------------------------ */
+  --font-display: "Fredoka", "Poppins", sans-serif;   /* rounded, playful headings */
+  --font-body: "Work Sans", "Poppins", sans-serif;    /* clean, professional body */
+  --font-mono: "Space Mono", monospace;               /* nods to her engineering side */
+
+  --fs-h1: clamp(2.4rem, 5vw, 4rem);
+  --fs-h2: clamp(1.8rem, 3.2vw, 2.6rem);
+  --fs-h3: clamp(1.15rem, 2vw, 1.4rem);
+  --fs-body: 1.05rem;
+  --fs-small: 0.85rem;
+
+  /* ---- Spacing & radii --------------------------------------------------*/
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.75rem;
+  --space-lg: 3rem;
+  --space-xl: 5.5rem;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-block: 6px; /* signature "building block" chip radius */
+
+  --shadow-soft: 0 12px 30px -12px rgba(44, 42, 51, 0.18);
+  --shadow-pop: 0 6px 0 0 var(--color-ink);
+
+  --container-width: 1140px;
+  --transition: 220ms ease;
+}
+
+/* ---- Dark mode --------------------------------------------------------- */
+[data-theme="dark"] {
+  --color-bg: #1E1C24;
+  --color-bg-alt: #262430;
+  --color-surface: #2B2937;
+  --color-ink: #F4F1EA;
+  --color-ink-soft: #B9B6C4;
+  --color-line: #3A3848;
+
+  --color-sun: #F4B85B;
+  --color-sage: #8FB081;
+  --color-coral: #EB8267;
+  --color-sky: #7FA3C2;
+
+  --color-on-accent: #1E1C24;
+  --shadow-soft: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 6px 0 0 #0F0E13;
+}
